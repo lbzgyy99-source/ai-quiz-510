@@ -30,7 +30,20 @@ input{font:inherit;width:100%;padding:13px;border:1.5px solid #cfd8ec;border-rad
 <div class="wrap">
   <div class="hero"><h1>现代人工智能刷题题库</h1><p>10套共510题 · 选择300 / 判断200 / 大题10</p><p>带答案解析和错题本，进度保存在本机浏览器</p></div>
 
-  <section id="lock" class="card">
+  <section class="card" style="border:2px solid #ff7a00">
+<h3 style="margin:0 0 8px">打开慢 / 支付没反应？复制网址到浏览器打开</h3>
+<p class="muted" style="margin:0 0 10px">微信、QQ里打开可能慢，点下面按钮复制网址，粘贴到手机浏览器打开更流畅，支付也更稳。</p>
+<input id="siteUrl" readonly value="https://lbzgyy99-source.github.io/ai-quiz-510/" style="text-transform:none" onclick="this.select()">
+<div class="row"><button onclick="copyUrl()">一键复制网址</button></div>
+<p id="copyMsg" class="muted"></p>
+</section>
+<script>
+function copyUrl(){var i=document.getElementById('siteUrl');i.select();i.setSelectionRange(0,9999);
+function done(){document.getElementById('copyMsg').textContent='已复制！打开手机浏览器，粘贴到地址栏即可。'}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(i.value).then(done,function(){document.execCommand('copy');done()})}
+else{document.execCommand('copy');done()}}
+</script>
+<section id="lock" class="card">
     <h2>输入兑换码解锁</h2>
     <p class="muted">付款后在订单页查看兑换码，输入后解锁全部510题。未解锁可先免费试刷10题。</p>
     <input id="code" placeholder="如 AI-XXXX-XXXX-XXXX" autocomplete="off">
